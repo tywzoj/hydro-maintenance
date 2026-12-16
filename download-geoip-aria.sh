@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
 
-# URL of the GeoLite2 City database (gzipped)
-URL="https://cdn.jsdelivr.net/npm/geolite2-city/GeoLite2-City.mmdb.gz"
-#URL="https://fastly.jsdelivr.net/npm/geolite2-city/GeoLite2-City.mmdb.gz"
-
 # File names
 FILE_NAME="GeoLite2-City.mmdb.gz"
 FINAL_NAME="GeoLite2-City.mmdb"
@@ -11,6 +7,16 @@ FINAL_NAME="GeoLite2-City.mmdb"
 ###################### CONFIGURATION END ######################
 
 set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENV_FILE="$SCRIPT_DIR/download-geoip-aria.env"
+
+if [[ -f "$ENV_FILE" ]]; then
+    . "$ENV_FILE"
+fi
+
+# URL of the GeoLite2 City database (gzipped)
+URL="${URL:-https://cdn.jsdelivr.net/npm/geolite2-city/GeoLite2-City.mmdb.gz}"
 
 # Get the Yarn global directory
 YARN_GLOBAL_DIR=$(yarn global dir)
