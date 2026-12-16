@@ -28,8 +28,17 @@ Some scripts attempt to load `/root/.nix-profile/etc/profile.d/nix.sh` when requ
 
 ## Environment Files
 
-Environment files are optional and loaded only if present.
+Environment files are optional and loaded from the script's directory only if present.
 
+- `download-geoip.sh` reads `download-geoip.env`
+- `download-geoip-aria.sh` reads `download-geoip-aria.env`
+  - Both GeoIP scripts accept `URL` from the environment or their respective env file;
+    the env file takes precedence. If unset or empty, it defaults to
+    `https://cdn.jsdelivr.net/npm/geolite2-city/GeoLite2-City.mmdb.gz`.
+  - Example env file:
+    ```bash
+    URL="https://fastly.jsdelivr.net/npm/geolite2-city/GeoLite2-City.mmdb.gz"
+    ```
 - `hydro-restic-backup.sh` reads `hydro-restic-backup.env`
   - Required vars:
     - `RESTIC_REPOSITORY`
